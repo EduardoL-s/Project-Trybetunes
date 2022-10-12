@@ -9,7 +9,7 @@ class Login extends React.Component {
     isLoading: false,
   };
 
-  handleChange = ({ target }) => {
+  loginHandleChange = ({ target }) => {
     const { name, value } = target;
     this.setState({ [name]: value }, () => {
       const { userName } = this.state;
@@ -47,7 +47,7 @@ class Login extends React.Component {
             type="text"
             name="userName"
             value={ userName }
-            onChange={ this.handleChange }
+            onChange={ this.loginHandleChange }
           />
         </label>
 
