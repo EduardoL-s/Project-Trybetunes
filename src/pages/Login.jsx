@@ -35,7 +35,7 @@ class Login extends React.Component {
 
     const { history: { push } } = this.props;
 
-    if (isLoading) return <h1>Carregando...</h1>;
+    if (isLoading) return <h2>Carregando...</h2>;
 
     return (
       <div data-testid="page-login">
