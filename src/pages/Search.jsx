@@ -79,14 +79,13 @@ class Search extends React.Component {
           : <h3>Nenhum álbum foi encontrado</h3>}
 
         { albumResult.map((item) => (
-          <div key={ item.collectionId }>
-            <AlbumCard
-              collectionId={ item.collectionId }
-              artworkUrl100={ item.artworkUrl100 }
-              collectionName={ item.collectionName }
-              artistName={ item.artistName }
-            />
-          </div>
+          <AlbumCard
+            key={ item.collectionId }
+            collectionId={ item.collectionId }
+            artworkUrl100={ item.artworkUrl100 }
+            collectionName={ item.collectionName }
+            artistName={ item.artistName }
+          />
         )) }
       </div>
     );
