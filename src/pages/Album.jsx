@@ -42,6 +42,7 @@ class Album extends React.Component {
             key={ item.trackId }
             trackName={ item.trackName }
             previewUrl={ item.previewUrl }
+            trackId={ item.trackId }
           />
         )) }
       </div>
