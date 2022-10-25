@@ -28,10 +28,18 @@ class MusicCard extends React.Component {
     });
   };
 
+  exibeFavorites = () => {
+    const { trackId } = this.props;
+    const { favorites } = this.state;
+    this.setState({ favoriteCheck: favorites.some((musica) => (
+      musica.trackId === trackId)) });
+    this.setState({ favoriteIsLoading: false });
+  };
+
   getFromFavorite = async () => {
     this.setState({ favoriteIsLoading: true });
     const favoriteResult = await getFavoriteSongs();
-    this.setState({ favorites: favoriteResult, favoriteIsLoading: false });
+    this.setState({ favorites: favoriteResult }, () => this.exibeFavorites());
   };
 
   render() {
