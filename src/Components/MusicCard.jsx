@@ -35,8 +35,8 @@ class MusicCard extends React.Component {
     const { favoriteIsLoading, favoriteCheck, favorites } = this.state;
 
     if (favoriteIsLoading) return <h2>Carregando...</h2>;
-    if (favorites.some((musica) => (
-      musica.trackId === trackId))) this.setState({ favoriteCheck: true });
+    // if (favorites.some((musica) => (
+    //  musica.trackId === trackId))) this.setState({ favoriteCheck: true });
 
     return (
       <div>
@@ -60,6 +60,9 @@ class MusicCard extends React.Component {
             onChange={ this.addToFavorite }
           />
         </label>
+
+        { favorites.lenght > 0 && <p>okay</p> }
+
       </div>
     );
   }
