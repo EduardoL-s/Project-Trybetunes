@@ -9,13 +9,18 @@ class MusicCard extends React.Component {
     this.getFromFavorite();
   }
 
-  addToFavorite = async ({ target }) => {
+  addToFavorite = ({ target }) => {
     const { name, checked } = target;
-    const { trackId, trackName, previewUrl } = this.props;
-
-    this.setState({ [name]: checked, favoriteIsLoading: true });
-    await addSong({ id: trackId, nameMusic: trackName, preview: previewUrl });
-    this.setState({ favoriteIsLoading: false });
+    this.setState({ [name]: checked }, async () => {
+      const { trackId, trackName, previewUrl } = this.props;
+      const { favoriteCheck } = this.state;
+      if (favoriteCheck) {
+        this.setState({ favoriteIsLoading: true });
+        await addSong({ id: trackId, nameMusic: trackName, preview: previewUrl });
+        this.setState({ favoriteIsLoading: false });
+      }
+      this.getFromFavorite();
+    });
   };
 
   getFromFavorite = async () => {
@@ -29,6 +34,8 @@ class MusicCard extends React.Component {
     const { favoriteIsLoading, favoriteCheck, favorites } = this.state;
 
     if (favoriteIsLoading) return <h2>Carregando...</h2>;
+    if (favorites.some((musica) => (
+      musica.id === trackId))) this.setState({ favoriteCheck: true });
 
     return (
       <div>
