@@ -19,12 +19,13 @@ class MusicCard extends React.Component {
         this.setState({ favoriteIsLoading: true });
         await addSong(music);
         this.setState({ favoriteIsLoading: false });
+        this.getFromFavorite();
       } else {
         this.setState({ favoriteIsLoading: true });
         await removeSong(music);
         this.setState({ favoriteCheck: false, favoriteIsLoading: false });
+        this.getFromFavorite();
       }
-      this.getFromFavorite();
     });
   };
 
@@ -47,8 +48,6 @@ class MusicCard extends React.Component {
     const { favoriteIsLoading, favoriteCheck, favorites } = this.state;
 
     if (favoriteIsLoading) return <h2>Carregando...</h2>;
-    // if (favorites.some((musica) => (
-    //  musica.trackId === trackId))) this.setState({ favoriteCheck: true });
 
     return (
       <div>
@@ -65,6 +64,7 @@ class MusicCard extends React.Component {
         <label htmlFor="favoriteCheck">
           Favorita
           <input
+            id="favoriteCheck"
             name="favoriteCheck"
             data-testid={ `checkbox-music-${trackId}` }
             type="checkbox"
