@@ -10,10 +10,6 @@ class Favorites extends React.Component {
     this.favoriteSongsLocal();
   }
 
-  componentDidUpdate() {
-    this.favoriteSongsLocal();
-  }
-
   favoriteSongsLocal = async () => {
     const favoriteResults = await getFavoriteSongs();
     this.setState({ favoriteSongs: favoriteResults, loadingFavoritePage: false });
