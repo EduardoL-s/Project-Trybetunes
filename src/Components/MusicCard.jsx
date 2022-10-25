@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { addSong, getFavoriteSongs } from '../services/favoriteSongsAPI';
+import { addSong, getFavoriteSongs, removeSong } from '../services/favoriteSongsAPI';
 
 class MusicCard extends React.Component {
   state = { favoriteIsLoading: false, favoriteCheck: false, favorites: [] };
@@ -19,6 +19,10 @@ class MusicCard extends React.Component {
         this.setState({ favoriteIsLoading: true });
         await addSong(music);
         this.setState({ favoriteIsLoading: false });
+      } else {
+        this.setState({ favoriteIsLoading: true });
+        await removeSong(music);
+        this.setState({ favoriteCheck: false, favoriteIsLoading: false });
       }
       this.getFromFavorite();
     });

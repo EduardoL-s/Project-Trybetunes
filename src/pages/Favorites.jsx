@@ -30,10 +30,10 @@ class Favorites extends React.Component {
 
         { favoriteSongs.map((item) => (
           <MusicCard
-            key={ item.id }
-            trackName={ item.nameMusic }
-            previewUrl={ item.preview }
-            trackId={ item.id }
+            key={ item.trackId }
+            trackName={ item.trackName }
+            previewUrl={ item.previewUrl }
+            trackId={ item.trackId }
           />
         )) }
       </div>
