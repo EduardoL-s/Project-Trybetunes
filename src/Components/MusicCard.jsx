@@ -1,21 +1,32 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { addSong } from '../services/favoriteSongsAPI';
+import { addSong, getFavoriteSongs } from '../services/favoriteSongsAPI';
 
 class MusicCard extends React.Component {
-  state = { favoriteIsLoading: false, favoriteCheck: false };
+  state = { favoriteIsLoading: false, favoriteCheck: false, favorites: [] };
+
+  componentDidMount() {
+    this.getFromFavorite();
+  }
 
   addToFavorite = async ({ target }) => {
     const { name, checked } = target;
+    const { trackId, trackName, previewUrl } = this.props;
 
     this.setState({ [name]: checked, favoriteIsLoading: true });
-    await addSong();
+    await addSong({ id: trackId, nameMusic: trackName, preview: previewUrl });
     this.setState({ favoriteIsLoading: false });
+  };
+
+  getFromFavorite = async () => {
+    this.setState({ favoriteIsLoading: true });
+    const favoriteResult = await getFavoriteSongs();
+    this.setState({ favorites: favoriteResult, favoriteIsLoading: false });
   };
 
   render() {
     const { trackName, previewUrl, trackId } = this.props;
-    const { favoriteIsLoading, favoriteCheck } = this.state;
+    const { favoriteIsLoading, favoriteCheck, favorites } = this.state;
 
     if (favoriteIsLoading) return <h2>Carregando...</h2>;
 
